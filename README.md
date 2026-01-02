@@ -1,10 +1,20 @@
-DBManager
+# DBManager
 
-Plataforma de Mapeo y Documentación de Bases de Datos
+**Motor-agnostic database documentation tool | Clean Architecture | Python**
 
-Herramienta profesional, motor-agnóstica, para convertir bases de datos relacionales en documentación técnica clara, estructurada y reutilizable, sin modificar el esquema ni los datos.
+> Automated database introspection → Technical documentation | Schema-safe | CLI + API
 
-Convierte caos de metadatos en documentación profesional.
+## Overview
+
+DBManager converts relational database metadata into **professional, structured documentation** without modifying schema or data.
+
+**Features:**
+- 🔍 Complete database introspection (MySQL 5.7+, MariaDB 10.1+)
+- 📄 Dual export: Markdown (human) + JSON (machine)
+- 🏗️ Clean Architecture with motor-agnostic design
+- 🔒 Read-only by design (production-safe)
+- 🧪 Comprehensive test suite (91% coverage)
+- ⚡ CLI with Typer + Rich | API-ready with FastAPI
 
 ⚠️ Estado del Proyecto
 

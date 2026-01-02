@@ -8,6 +8,10 @@ networkx
 jinja2
 python-dotenv
 
+# API (FastAPI)
+fastapi
+uvicorn[standard]
+
 # Testing
 pytest
 pytest-cov

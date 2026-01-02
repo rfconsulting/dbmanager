@@ -40,6 +40,8 @@ setup(
         "sqlalchemy>=2.0.0",
         "networkx>=3.0",
         "jinja2>=3.1.0",
+        "fastapi>=0.104.0",
+        "uvicorn[standard]>=0.24.0",
     ],
     extras_require={
         "dev": [
