@@ -60,8 +60,8 @@ python run_analysis.py
 ✓ Análisis completado exitosamente!
 
 📄 Archivos generados:
-   • Markdown: output/topadministrativo.md
-   • JSON:     output/topadministrativo.json
+   • Markdown: output/topadministrativo.md  (150 KB)
+   • JSON:     output/topadministrativo.json (993 KB)
 ```
 
 ---
@@ -71,22 +71,19 @@ python run_analysis.py
 ### Markdown (`output/nombre_bd.md`)
 
 ```markdown
-# Database Documentation: topadministrativo
+# Documentación de Base de Datos: `topadministrativo`
 
-## Tablas (107)
+**Motor:** MariaDB 10.9.8-MariaDB
+**Tablas:** 107
+**Funciones:** 1
 
-### usuarios
-- **Columnas:** 12
-- **Clave primaria:** id
-- **Claves foráneas:** 3
-- **Índices:** 5
+## Tabla: usuarios
 
-#### Columnas
-| Nombre | Tipo | Nullable | Clave |
-|--------|------|----------|-------|
+| Columna | Tipo | Nullable | Clave |
+|---------|------|----------|-------|
 | id | BIGINT | NO | PRIMARY |
-| email | VARCHAR(255) | NO | - |
-| ...
+| email | VARCHAR(255) | NO | UNIQUE |
+| created_at | DATETIME | YES | - |
 ```
 
 ### JSON (`output/nombre_bd.json`)
@@ -94,7 +91,8 @@ python run_analysis.py
 ```json
 {
   "name": "topadministrativo",
-  "motor": "MySQL",
+  "motor": "MariaDB",
+  "version": "10.9.8",
   "schemas": [
     {
       "name": "topadministrativo",
@@ -193,17 +191,16 @@ pip install -r requirements.txt
    - Revisa estructura de tablas y relaciones
 
 2. **Entender la arquitectura**
-   - Lee [README.md](README.md) para arquitectura completa
+   - Lee [README.md](../README.md) para arquitectura completa
    - Revisa `dbmanager/core/domain/entities.py` para entidades
 
 3. **Integrar en tu flujo**
-   - Versionar los archivos `.md` y `.json` en Git
+   - Versiona los archivos `.md` y `.json` en Git
    - Actualiza la documentación con cada cambio de schema
    - Usa JSON para automatización (parsing, validación)
 
-4. **Contribuir**
-   - Ver [README.md#Contribuir](README.md#🤝-contribuir)
-   - Agregar nuevos exporters o motores
+4. **Ver el roadmap**
+   - [docs/UPGRADE_PLAN.md](UPGRADE_PLAN.md) - Fases 1-5 para v0.2.0
 
 ---
 
@@ -255,119 +252,12 @@ diff output/dev_db.json output/prod_db.json
 
 ## 🆘 Necesitas Ayuda?
 
-- 📖 [README.md](README.md) - Documentación completa
-- 🏗️ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - Detalles arquitectura
-- 💻 [GitHub Issues](https://github.com/yourusername/dbmanager/issues) - Reportar bugs
+- 📖 [README.md](../README.md) - Documentación completa
+- 🏗️ [docs/INDEX.md](INDEX.md) - Índice centralizado
+- 💻 [docs/ARCHITECTURE.md](ARCHITECTURE.md) - Detalles técnicos
+- 💬 [GitHub Issues](https://github.com/yourusername/dbmanager/issues) - Reportar bugs
 - 💬 [Discussions](https://github.com/yourusername/dbmanager/discussions) - Preguntas
 
 ---
 
 **¡Listo! Ya tienes documentación automática de tu BD** 🚀
-````
-dbmanager analyze --database mydb --output ./docs/schema.md
-
-# Exportar a JSON
-dbmanager analyze --database mydb --format json --output ./schema.json
-
-# Analizar dependencias de tabla
-dbmanager dependencies --database mydb --table users
-
-# Detectar referencias circulares
-dbmanager circular --database mydb
-
-# Probar conexión
-dbmanager test --database mydb
-
-# Ver versión
-dbmanager version
-```
-
-## Uso Programático
-
-```python
-from dbmanager.adapters.mysql import MySQLInspector
-from dbmanager.services.analyzer import DatabaseAnalyzer
-from dbmanager.exporters.markdown import MarkdownExporter
-
-# 1. Inspeccionar
-inspector = MySQLInspector(
-    host="localhost",
-    user="root",
-    password="password",
-    database="mydb"
-)
-
-# 2. Analizar
-analyzer = DatabaseAnalyzer(inspector)
-database = analyzer.analyze()
-
-# 3. Exportar
-exporter = MarkdownExporter()
-exporter.export(database, "schema.md")
-
-print(f"✓ Analizado: {database.table_count} tablas")
-```
-
-## Arquitectura en 30 Segundos
-
-```
-Core Domain          Adapters              Services             Exporters
------------          --------              --------             ---------
-Database             MySQLInspector        DatabaseAnalyzer     MarkdownExporter
-Schema      ────→    (introspección)  ────→  RelationshipBuilder  JSONExporter
-Table                                        DependencyDetector   HTMLExporter
-Column
-Relation
-```
-
-## Siguientes Pasos
-
-1. **Documentación completa**: Ver [README.md](README.md)
-2. **Arquitectura detallada**: Ver [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-3. **Guía de extensión**: Ver [docs/EXTENSION.md](docs/EXTENSION.md)
-4. **Ejemplos prácticos**: Ver [docs/EXAMPLES.md](docs/EXAMPLES.md)
-5. **Tests**: `pytest tests/ -v`
-
-## Troubleshooting
-
-**"Connection refused"**
-```bash
-# Verificar que MySQL está corriendo
-dbmanager test --database mydb
-
-# Ajustar parámetros de conexión
-dbmanager analyze \
-  --host 192.168.1.100 \
-  --port 3307 \
-  --database mydb
-```
-
-**"Access denied"**
-```bash
-# Verificar credenciales
-mysql -u root -p -h localhost
-
-# Usuario necesita permisos sobre INFORMATION_SCHEMA (read-only)
-GRANT SELECT ON information_schema.* TO 'analyst'@'localhost';
-```
-
-**"Module not found"**
-```bash
-# Reinstalar en modo desarrollo
-pip install -e ".[dev]"
-
-# Verificar instalación
-python -c "from dbmanager.core.domain import Database; print('OK')"
-```
-
-## Recursos
-
-- 📖 [README.md](../README.md) - Información general
-- 🏗️ [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) - Decisiones técnicas
-- 🔧 [docs/EXTENSION.md](../docs/EXTENSION.md) - Extensibilidad
-- 📚 [docs/EXAMPLES.md](../docs/EXAMPLES.md) - Casos de uso
-- 💻 [dbmanager/cli/main.py](../dbmanager/cli/main.py) - CLI code
-
----
-
-**¡Felicidades! Ya tienes DBManager funcionando. 🚀**

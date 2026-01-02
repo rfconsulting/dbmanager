@@ -73,9 +73,9 @@ Output size: 150 KB (MD) + 993 KB (JSON)
 ─────────────────────────────────────────────────────────────────────────────
 
 README.md            - Full documentation & architecture
-QUICKSTART.md        - 5-minute quick start guide
-SETUP_BD.md          - Database configuration guide
-docs/OVERVIEW.md     - Project overview & features
+docs/QUICKSTART.md   - 5-minute quick start guide
+docs/UPGRADE_PLAN.md - Roadmap for v0.2.0
+docs/INDEX.md        - Documentation index
 
 🏗️ PROJECT STRUCTURE
 ─────────────────────────────────────────────────────────────────────────────
@@ -91,23 +91,31 @@ dbmanager/
 🔮 ROADMAP (Q1-Q2 2026)
 ─────────────────────────────────────────────────────────────────────────────
 
-Phase 1 (Next)
-  • PostgreSQL adapter
-  • HTML exporter
-  • Complete unit tests
-  • CI/CD setup
+Phase 1 (Next) - CONSOLIDATION
+  • Tests for core domain (80%+ coverage)
+  • Tests for analyzer
+  • Tests for MySQL adapter
+  ✅ Status: IN PROGRESS
 
-Phase 2
-  • SQL Server adapter
-  • PDF exporter
-  • Web UI dashboard
-  • REST API
+Phase 2 (Q1 2026) - API REST
+  • FastAPI with /analyze endpoint
+  • Core contract documentation
+  • Semantic versioning
 
-Phase 3
-  • MongoDB support
-  • Advanced schema validation
-  • Schema change detection
-  • Version control for schemas
+Phase 3 (Q2 2026) - WEB UI
+  • React 18 + TypeScript frontend
+  • Database browser interface
+  • ERD visualization (Mermaid)
+  • Dependency graph (Cytoscape)
+
+Phase 4 (Q2 2026) - NEW MOTORS
+  • PostgreSQL adapter (validates architecture)
+  • SQL Server adapter (future)
+
+Phase 5 (Ongoing) - HARDENING
+  • Cache & performance
+  • Advanced validation
+  • Enterprise features
 
 ✨ HIGHLIGHTS
 ─────────────────────────────────────────────────────────────────────────────
@@ -136,8 +144,9 @@ pytest-7.4+               Testing framework
 ═════════════════════════════════════════════════════════════════════════════
 
 Project Status:       ✅ PRODUCTION READY (MVP)
-Last Updated:        2026-01-01
 Version:             0.1.0
+Next Version:        0.2.0 (Phases 1-5)
+Last Updated:        2026-01-01
 License:             MIT
 
 ═════════════════════════════════════════════════════════════════════════════

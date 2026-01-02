@@ -14,9 +14,13 @@ Uso productivo (read-only): ✅ Sí
 
 Estabilidad de API interna: ⚠ En consolidación
 
-Cobertura de tests: ⚠ Parcial
+Cobertura de tests: ⚠ Parcial (Fase 1 en progreso)
 
 Enfoque: introspección, análisis estructural y documentación
+
+👉 **Guía Rápida**: Ver [docs/QUICKSTART.md](docs/QUICKSTART.md) para empezar en 5 minutos
+🏗️ **Estado Detallado**: [docs/STATUS.md](docs/STATUS.md)
+📋 **Roadmap**: [docs/UPGRADE_PLAN.md](docs/UPGRADE_PLAN.md)
 
 🎯 Características Principales
 
