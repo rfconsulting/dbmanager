@@ -1,0 +1,19 @@
+# Core
+mysql-connector-python
+typer
+rich
+pydantic
+sqlalchemy
+networkx
+jinja2
+python-dotenv
+
+# Testing
+pytest
+pytest-cov
+
+# Development
+black
+flake8
+pylint
+mypy
